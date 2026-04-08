@@ -1,0 +1,210 @@
+
+<style>
+  .ca-wrap { background: #0a0a0f; min-height: 100vh; display: flex; font-family: sans-serif; color: #f0ede8; }
+  .ca-left { width: 340px; min-height: 600px; background: #0b1a16; border-right: 0.5px solid rgba(79,195,161,0.15); padding: 2.5rem 2rem; display: flex; flex-direction: column; flex-shrink: 0; }
+  .ca-logo { font-family: 'Georgia', serif; font-size: 18px; font-weight: 700; color: #f0ede8; margin-bottom: 3rem; }
+  .ca-logo span { color: #4fc3a1; }
+  .ca-steps { display: flex; flex-direction: column; gap: 0; }
+  .ca-step-row { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 2rem; position: relative; }
+  .ca-step-row:last-child { padding-bottom: 0; }
+  .ca-step-left { display: flex; flex-direction: column; align-items: center; }
+  .ca-step-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+  .ca-step-dot.active { background: #4fc3a1; color: #0a0a0f; }
+  .ca-step-dot.done { background: rgba(79,195,161,0.15); color: #4fc3a1; border: 0.5px solid rgba(79,195,161,0.4); }
+  .ca-step-dot.pending { background: rgba(255,255,255,0.05); color: rgba(240,237,232,0.3); border: 0.5px solid rgba(255,255,255,0.1); }
+  .ca-step-line { width: 0.5px; flex: 1; background: rgba(255,255,255,0.08); min-height: 36px; margin-top: 4px; }
+  .ca-step-row:last-child .ca-step-line { display: none; }
+  .ca-step-info { padding-top: 4px; }
+  .ca-step-label { font-size: 13px; font-weight: 500; color: rgba(240,237,232,0.9); margin-bottom: 3px; }
+  .ca-step-label.pending { color: rgba(240,237,232,0.3); }
+  .ca-step-desc { font-size: 12px; color: rgba(240,237,232,0.35); line-height: 1.5; }
+  .ca-left-footer { margin-top: auto; padding-top: 2rem; border-top: 0.5px solid rgba(255,255,255,0.07); }
+  .ca-left-footer p { font-size: 11px; color: rgba(240,237,232,0.2); line-height: 1.6; }
+  .ca-right { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 3rem 2rem; }
+  .ca-form-wrap { width: 100%; max-width: 460px; }
+  .ca-form-title { font-size: 26px; font-weight: 400; font-family: 'Georgia', serif; margin: 0 0 0.4rem; color: #f0ede8; }
+  .ca-form-sub { font-size: 14px; color: rgba(240,237,232,0.45); margin: 0 0 2.5rem; line-height: 1.5; }
+  .ca-field { margin-bottom: 1.25rem; }
+  .ca-label { font-size: 12px; color: rgba(240,237,232,0.5); margin-bottom: 6px; display: block; letter-spacing: 0.3px; }
+  .ca-input { width: 100%; background: #0e0e16; border: 0.5px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 11px 14px; font-size: 14px; color: #f0ede8; outline: none; box-sizing: border-box; font-family: sans-serif; }
+  .ca-input::placeholder { color: rgba(240,237,232,0.2); }
+  .ca-input:focus { border-color: rgba(79,195,161,0.5); }
+  .ca-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ca-pw-wrap { position: relative; }
+  .ca-pw-wrap .ca-input { padding-right: 44px; }
+  .ca-pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: rgba(240,237,232,0.35); font-size: 12px; }
+  .ca-strength { display: flex; gap: 4px; margin-top: 8px; }
+  .ca-strength-bar { height: 2px; flex: 1; border-radius: 2px; background: rgba(255,255,255,0.08); }
+  .ca-strength-bar.fill-1 { background: #e24b4a; }
+  .ca-strength-bar.fill-2 { background: #EF9F27; }
+  .ca-strength-bar.fill-3 { background: #4fc3a1; }
+  .ca-strength-bar.fill-4 { background: #4fc3a1; }
+  .ca-strength-label { font-size: 11px; color: rgba(240,237,232,0.3); margin-top: 5px; }
+  .ca-divider { display: flex; align-items: center; gap: 12px; margin: 1.5rem 0; }
+  .ca-divider-line { flex: 1; height: 0.5px; background: rgba(255,255,255,0.08); }
+  .ca-divider-text { font-size: 12px; color: rgba(240,237,232,0.25); }
+  .ca-verify-note { background: rgba(79,195,161,0.06); border: 0.5px solid rgba(79,195,161,0.2); border-radius: 4px; padding: 12px 14px; margin-bottom: 1.5rem; display: flex; gap: 10px; align-items: flex-start; }
+  .ca-verify-icon { width: 16px; height: 16px; border-radius: 50%; background: rgba(79,195,161,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .ca-verify-icon::after { content: ''; display: block; width: 5px; height: 3px; border-left: 1.5px solid #4fc3a1; border-bottom: 1.5px solid #4fc3a1; transform: rotate(-45deg) translate(0.5px, -0.5px); }
+  .ca-verify-text { font-size: 12px; color: rgba(240,237,232,0.5); line-height: 1.5; }
+  .ca-verify-text strong { color: rgba(240,237,232,0.8); font-weight: 500; }
+  .ca-submit { width: 100%; padding: 13px; background: #4fc3a1; color: #0a0a0f; border: none; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: sans-serif; margin-bottom: 1rem; }
+  .ca-terms { font-size: 12px; color: rgba(240,237,232,0.3); text-align: center; line-height: 1.6; }
+  .ca-terms a { color: rgba(79,195,161,0.7); text-decoration: none; }
+  .ca-signin { text-align: center; margin-top: 1.5rem; font-size: 13px; color: rgba(240,237,232,0.35); }
+  .ca-signin a { color: #4fc3a1; text-decoration: none; }
+  .ca-phone-row { display: flex; gap: 8px; }
+  .ca-phone-prefix { background: #0e0e16; border: 0.5px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 11px 12px; font-size: 14px; color: rgba(240,237,232,0.6); font-family: sans-serif; width: 68px; flex-shrink: 0; }
+  .ca-checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1.25rem; }
+  .ca-checkbox { width: 16px; height: 16px; border: 0.5px solid rgba(255,255,255,0.2); border-radius: 3px; background: #0e0e16; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+  .ca-checkbox.checked { background: #4fc3a1; border-color: #4fc3a1; }
+  .ca-checkbox.checked::after { content: ''; display: block; width: 6px; height: 3.5px; border-left: 1.5px solid #0a0a0f; border-bottom: 1.5px solid #0a0a0f; transform: rotate(-45deg) translate(0.5px, -0.5px); }
+  .ca-checkbox-label { font-size: 12px; color: rgba(240,237,232,0.4); line-height: 1.5; }
+  .ca-progress { display: flex; gap: 4px; margin-bottom: 2rem; }
+  .ca-prog-seg { height: 2px; flex: 1; border-radius: 2px; }
+  .ca-prog-seg.on { background: #4fc3a1; }
+  .ca-prog-seg.off { background: rgba(255,255,255,0.08); }
+</style>
+
+<div class="ca-wrap">
+  <div class="ca-left">
+    <div class="ca-logo">Gate<span>Keepr</span></div>
+    <div class="ca-steps">
+      <div class="ca-step-row">
+        <div class="ca-step-left">
+          <div class="ca-step-dot active">1</div>
+          <div class="ca-step-line"></div>
+        </div>
+        <div class="ca-step-info">
+          <div class="ca-step-label">Account details</div>
+          <div class="ca-step-desc">Name, email, and password</div>
+        </div>
+      </div>
+      <div class="ca-step-row">
+        <div class="ca-step-left">
+          <div class="ca-step-dot pending">2</div>
+          <div class="ca-step-line"></div>
+        </div>
+        <div class="ca-step-info">
+          <div class="ca-step-label pending">Phone verification</div>
+          <div class="ca-step-desc">We send a 6-digit code</div>
+        </div>
+      </div>
+      <div class="ca-step-row">
+        <div class="ca-step-left">
+          <div class="ca-step-dot pending">3</div>
+          <div class="ca-step-line"></div>
+        </div>
+        <div class="ca-step-info">
+          <div class="ca-step-label pending">ID verification</div>
+          <div class="ca-step-desc">Photo of government-issued ID</div>
+        </div>
+      </div>
+      <div class="ca-step-row">
+        <div class="ca-step-left">
+          <div class="ca-step-dot pending">4</div>
+        </div>
+        <div class="ca-step-info">
+          <div class="ca-step-label pending">Start buying</div>
+          <div class="ca-step-desc">Access every event on GateKeepr</div>
+        </div>
+      </div>
+    </div>
+    <div class="ca-left-footer">
+      <p>Identity verification keeps bots out and ensures every account belongs to a real person. Your data is never sold.</p>
+    </div>
+  </div>
+
+  <div class="ca-right">
+    <div class="ca-form-wrap">
+      <div class="ca-progress">
+        <div class="ca-prog-seg on"></div>
+        <div class="ca-prog-seg off"></div>
+        <div class="ca-prog-seg off"></div>
+        <div class="ca-prog-seg off"></div>
+      </div>
+
+      <h1 class="ca-form-title">Create your account</h1>
+      <p class="ca-form-sub">Step 1 of 4. Takes about 3 minutes total.</p>
+
+      <div class="ca-verify-note">
+        <div class="ca-verify-icon"></div>
+        <div class="ca-verify-text"><strong>One account per person.</strong> Verification prevents bots and duplicate accounts from blocking real fans.</div>
+      </div>
+
+      <div class="ca-input-row">
+        <div class="ca-field">
+          <label class="ca-label">First name</label>
+          <input class="ca-input" type="text" placeholder="Jane" />
+        </div>
+        <div class="ca-field">
+          <label class="ca-label">Last name</label>
+          <input class="ca-input" type="text" placeholder="Doe" />
+        </div>
+      </div>
+
+      <div class="ca-field">
+        <label class="ca-label">Email address</label>
+        <input class="ca-input" type="email" placeholder="jane@example.com" />
+      </div>
+
+      <div class="ca-field">
+        <label class="ca-label">Phone number</label>
+        <div class="ca-phone-row">
+          <div class="ca-phone-prefix">+1 US</div>
+          <input class="ca-input" type="tel" placeholder="(555) 000-0000" style="flex:1;" />
+        </div>
+        <div style="font-size:11px;color:rgba(240,237,232,0.25);margin-top:5px;">Used for verification only. Not shared with venues or artists.</div>
+      </div>
+
+      <div class="ca-field">
+        <label class="ca-label">Password</label>
+        <div class="ca-pw-wrap">
+          <input class="ca-input" type="password" placeholder="Create a password" />
+          <button class="ca-pw-toggle">show</button>
+        </div>
+        <div class="ca-strength">
+          <div class="ca-strength-bar fill-1"></div>
+          <div class="ca-strength-bar"></div>
+          <div class="ca-strength-bar"></div>
+          <div class="ca-strength-bar"></div>
+        </div>
+        <div class="ca-strength-label">Weak. Add numbers and symbols.</div>
+      </div>
+
+      <div class="ca-divider">
+        <div class="ca-divider-line"></div>
+        <div class="ca-divider-text">next steps after account creation</div>
+        <div class="ca-divider-line"></div>
+      </div>
+
+      <div style="background:#0e0e16;border:0.5px solid rgba(255,255,255,0.08);border-radius:4px;padding:14px;margin-bottom:1.5rem;display:flex;gap:12px;align-items:center;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(79,195,161,0.1);border:0.5px solid rgba(79,195,161,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:#4fc3a1;font-weight:600;">2</div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:rgba(240,237,232,0.7);margin-bottom:2px;">Phone code sent instantly</div>
+          <div style="font-size:11px;color:rgba(240,237,232,0.3);">6-digit SMS code confirms your number</div>
+        </div>
+      </div>
+      <div style="background:#0e0e16;border:0.5px solid rgba(255,255,255,0.08);border-radius:4px;padding:14px;margin-bottom:1.5rem;display:flex;gap:12px;align-items:center;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(79,195,161,0.1);border:0.5px solid rgba(79,195,161,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:#4fc3a1;font-weight:600;">3</div>
+        <div>
+          <div style="font-size:12px;font-weight:500;color:rgba(240,237,232,0.7);margin-bottom:2px;">Upload a government ID</div>
+          <div style="font-size:11px;color:rgba(240,237,232,0.3);">Driver's license or passport. Verified in under 60 seconds.</div>
+        </div>
+      </div>
+
+      <div class="ca-checkbox-row">
+        <div class="ca-checkbox checked"></div>
+        <div class="ca-checkbox-label">I agree to the <a style="color:rgba(79,195,161,0.7)">Terms of Service</a> and <a style="color:rgba(79,195,161,0.7)">Privacy Policy</a></div>
+      </div>
+      <div class="ca-checkbox-row">
+        <div class="ca-checkbox"></div>
+        <div class="ca-checkbox-label">Send me alerts for events from artists I follow (optional)</div>
+      </div>
+
+      <button class="ca-submit">Continue to phone verification</button>
+      <div class="ca-terms">Your identity information is encrypted and never sold to third parties.</div>
+      <div class="ca-signin">Already have an account? <a href="#">Sign in</a></div>
+    </div>
+  </div>
+</div>
